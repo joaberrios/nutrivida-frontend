@@ -32,7 +32,7 @@ describe('Cliente HTTP de NutriVida mediante Axios', () => {
 
     vi.stubEnv(
       'VITE_API_URL',
-      'http://localhost:3001/api'
+      'http://localhost:3001/api/v1'
     )
 
     solicitudAxios.mockReset()
@@ -64,7 +64,7 @@ describe('Cliente HTTP de NutriVida mediante Axios', () => {
 
   it('configura Axios con la direccion del backend', () => {
     expect(crearCliente).toHaveBeenCalledWith({
-      baseURL: 'http://localhost:3001/api',
+      baseURL: 'http://localhost:3001/api/v1',
       headers: {
         Accept: 'application/json'
       }
