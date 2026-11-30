@@ -22,6 +22,8 @@ function Navbar() {
   const esAdministrador =
     autenticado && usuario?.rol === 'administrador'
 
+  const esNutricionista =
+    autenticado && usuario?.rol === 'nutricionista'
   function salir() {
     cerrarSesion()
     navegar('/login', { replace: true })
@@ -75,6 +77,11 @@ function Navbar() {
               </>
             )}
 
+            {esNutricionista && (
+              <Nav.Link as={Link} to="/nutricionista/agenda">
+                Mi agenda
+              </Nav.Link>
+            )}
             {esAdministrador && (
               <>
                 <Nav.Link as={Link} to="/admin-servicios">

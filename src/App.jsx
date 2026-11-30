@@ -16,6 +16,7 @@ import CitaError from './pages/CitaError'
 import AdminServicios from './pages/AdminServicios'
 import AdminUsuarios from './pages/AdminUsuarios'
 import MisCitas from './pages/MisCitas'
+import AgendaNutricionista from './pages/AgendaNutricionista'
 
 function App() {
   return (
@@ -81,6 +82,13 @@ function App() {
         />
       </Route>
 
+      {/* Agenda exclusiva del nutricionista */}
+      <Route element={<RutaProtegida roles={['nutricionista']} />}>
+        <Route
+          path="/nutricionista/agenda"
+          element={<AgendaNutricionista />}
+        />
+      </Route>
       {/* Rutas exclusivas para administradores */}
       <Route element={<RutaProtegida roles={['administrador']} />}>
         <Route
