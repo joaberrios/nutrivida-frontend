@@ -21,6 +21,12 @@ function MenuPrincipal() {
   const esPaciente =
     usuario?.rol === 'paciente'
 
+  const esNutricionista = usuario?.rol === 'nutricionista'
+  const nombreRol = {
+    paciente: 'Paciente',
+    administrador: 'Administrador',
+    nutricionista: 'Nutricionista'
+  }[usuario?.rol] ?? 'Usuario'
   function salir() {
     cerrarSesion()
     navegar('/login', { replace: true })
@@ -40,7 +46,7 @@ function MenuPrincipal() {
         </h2>
 
         <Badge bg={esAdministrador ? 'dark' : 'success'}>
-          {esAdministrador ? 'Administrador' : 'Paciente'}
+          {nombreRol}
         </Badge>
 
         <p className="text-muted mt-3">
@@ -96,6 +102,17 @@ function MenuPrincipal() {
           </>
         )}
 
+        {esNutricionista && (
+          <Col md={6} lg={4}>
+            <TarjetaMenu
+              icono="🩺"
+              titulo="Mi agenda"
+              descripcion="Consulta las citas asignadas a tu cuenta."
+              textoBoton="Ver agenda"
+              ruta="/nutricionista/agenda"
+            />
+          </Col>
+        )}
         {esAdministrador && (
           <>
             <Col md={6} lg={4}>

@@ -1,7 +1,8 @@
-﻿import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Container, Button, Alert, Card } from 'react-bootstrap'
 
 import FormularioUsuario from '../components/organisms/FormularioUsuario'
+import VincularNutricionista from '../components/organisms/VincularNutricionista'
 import TablaUsuarios from '../components/organisms/TablaUsuarios'
 import { useAdministracionUsuarios } from '../hooks/useAdministracionUsuarios'
 
@@ -55,6 +56,8 @@ function AdminUsuarios() {
         guardarUsuario={guardarUsuario}
         cancelar={cancelar}
       />
+
+      <VincularNutricionista usuarios={usuarios} />
 
       {detalle && (
         <Card className="shadow-sm mb-4">

@@ -1,4 +1,4 @@
-﻿import { Button, Card, Form, Row, Col, Spinner } from 'react-bootstrap'
+import { Button, Card, Form, Row, Col, Spinner } from 'react-bootstrap'
 
 function FormularioUsuario({
   formulario,
@@ -86,6 +86,7 @@ function FormularioUsuario({
               >
                 <option value="paciente">Paciente</option>
                 <option value="administrador">Administrador</option>
+                <option value="nutricionista">Nutricionista</option>
               </Form.Select>
             </Form.Group>
 

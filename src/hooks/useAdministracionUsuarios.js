@@ -1,4 +1,4 @@
-﻿
+
 import { useCallback, useEffect, useState } from 'react'
 import { useAutenticacion } from './useAutenticacion'
 
@@ -118,7 +118,7 @@ export function useAdministracionUsuarios() {
     }
 
     if (
-      !['paciente', 'administrador'].includes(datos.rol)
+      !['paciente', 'administrador', 'nutricionista'].includes(datos.rol)
     ) {
       setError('Selecciona un rol válido.')
       return
