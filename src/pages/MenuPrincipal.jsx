@@ -136,6 +136,17 @@ function MenuPrincipal() {
                 variante="dark"
               />
             </Col>
+
+            <Col md={6} lg={4}>
+              <TarjetaMenu
+                icono="??"
+                titulo="Administrar reservas"
+                descripcion="Consulta las citas de toda la cl?nica."
+                textoBoton="Ver reservas"
+                ruta="/admin-reservas"
+                variante="dark"
+              />
+            </Col>
           </>
         )}
 

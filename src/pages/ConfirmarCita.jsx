@@ -65,7 +65,10 @@ function ConfirmarCita() {
     !datos?.codigoServicio ||
     !datos?.nutricionistaId ||
     !datos?.fecha ||
-    !datos?.hora
+    !datos?.hora ||
+    typeof datos?.motivo !== 'string' ||
+    datos.motivo.trim().length < 5 ||
+    datos.motivo.trim().length > 500
   ) {
     return (
       <PlantillaPublica>
@@ -101,6 +104,7 @@ function ConfirmarCita() {
             <p>Nutricionista: {datos.nutricionista}</p>
             <p>Fecha: {datos.fecha}</p>
             <p>Hora: {datos.hora}</p>
+            <p>Motivo: {datos.motivo}</p>
 
             <div className="d-flex gap-2 flex-wrap">
               <Button

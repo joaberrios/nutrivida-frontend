@@ -30,6 +30,10 @@ function CitaExitosa() {
 
                 <p>Servicio: {cita.servicio}</p>
 
+                {cita.motivo && (
+                  <p>Motivo: {cita.motivo}</p>
+                )}
+
                 <p>Nutricionista: {cita.nutricionista}</p>
 
                 <p>

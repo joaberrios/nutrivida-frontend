@@ -1,4 +1,4 @@
-﻿import { Routes, Route, Navigate, Outlet } from 'react-router-dom'
+import { Routes, Route, Navigate, Outlet } from 'react-router-dom'
 import { CatalogoProvider } from './context/CatalogoProvider'
 import RutaProtegida from './components/templates/RutaProtegida'
 
@@ -15,7 +15,9 @@ import CitaExitosa from './pages/CitaExitosa'
 import CitaError from './pages/CitaError'
 import AdminServicios from './pages/AdminServicios'
 import AdminUsuarios from './pages/AdminUsuarios'
+import AdminReservas from './pages/AdminReservas'
 import MisCitas from './pages/MisCitas'
+import ReprogramarCita from './pages/ReprogramarCita'
 import AgendaNutricionista from './pages/AgendaNutricionista'
 
 function App() {
@@ -80,6 +82,10 @@ function App() {
           path="/mis-citas"
           element={<MisCitas />}
         />
+        <Route
+          path="/mis-citas/reprogramar/:id"
+          element={<ReprogramarCita />}
+        />
       </Route>
 
       {/* Agenda exclusiva del nutricionista */}
@@ -103,6 +109,7 @@ function App() {
 
       <Route element={<RutaProtegida roles={['administrador']} />}>
         <Route path="/admin-usuarios" element={<AdminUsuarios />} />
+        <Route path="/admin-reservas" element={<AdminReservas />} />
       </Route>
 
       <Route
