@@ -174,6 +174,9 @@ describe('Agendamiento de citas de NutriVida', () => {
     const campos = mostrarFormulario()
     seleccionarFecha(campos, '2026-10-21')
     fireEvent.change(campos.hora, { target: { value: '10:00' } })
+    fireEvent.change(screen.getByLabelText('Motivo de la consulta'), {
+      target: { value: 'Consulta nutricional inicial' }
+    })
 
     expect(botonContinuar()).toBeEnabled()
     fireEvent.click(botonContinuar())
@@ -185,7 +188,8 @@ describe('Agendamiento de citas de NutriVida', () => {
         codigoServicio: 'CN001',
         nutricionista: 'Nutricionista 1',
         fecha: '2026-10-21',
-        hora: '10:00'
+        hora: '10:00',
+        motivo: 'Consulta nutricional inicial'
       })
     })
     expect(Number(navegar.mock.calls[0][1].state.nutricionistaId)).toBe(1)
