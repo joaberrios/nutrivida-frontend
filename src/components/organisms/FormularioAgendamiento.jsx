@@ -18,6 +18,7 @@ function FormularioAgendamiento({
   const [nutricionistaId, setNutricionistaId] = useState('')
   const [fecha, setFecha] = useState('')
   const [hora, setHora] = useState('')
+  const [motivo, setMotivo] = useState('')
   const [error, setError] = useState('')
 
   const hoy = obtenerFechaChile()
@@ -69,13 +70,19 @@ function FormularioAgendamiento({
       return
     }
 
+    if (motivo.trim().length < 5 || motivo.trim().length > 500) {
+      setError('El motivo debe tener entre 5 y 500 caracteres.')
+      return
+    }
+
     alContinuar({
       servicio: servicioSeleccionado.nombre,
       codigoServicio: servicioSeleccionado.codigo,
       nutricionista: nutricionistaSeleccionado.nombre,
       nutricionistaId: nutricionistaSeleccionado.id,
       fecha,
-      hora
+      hora,
+      motivo: motivo.trim()
     })
   }
 
@@ -201,6 +208,28 @@ function FormularioAgendamiento({
             No quedan horarios permitidos para esta fecha.
           </Alert>
       )}
+
+      <Form.Group className="mb-3" controlId="motivoConsulta">
+        <Form.Label>Motivo de la consulta</Form.Label>
+
+        <Form.Control
+          as="textarea"
+          rows={3}
+          value={motivo}
+          onChange={evento => {
+            setMotivo(evento.target.value)
+            setError('')
+          }}
+          placeholder="Describe brevemente el motivo de tu consulta"
+          minLength={5}
+          maxLength={500}
+          required
+        />
+
+        <Form.Text className="text-muted">
+          Ingresa entre 5 y 500 caracteres.
+        </Form.Text>
+      </Form.Group>
 
       <Form.Text className="d-block mb-3">
         La disponibilidad definitiva será comprobada

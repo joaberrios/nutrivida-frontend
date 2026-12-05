@@ -46,7 +46,8 @@ const citaEjemplo = {
   nutricionista: 'Nutricionista 2',
   nutricionistaId: 2,
   fecha: '2026-11-24',
-  hora: '11:00'
+  hora: '11:00',
+  motivo: 'Consulta nutricional inicial'
 }
 
 function ResultadoExitoso() {

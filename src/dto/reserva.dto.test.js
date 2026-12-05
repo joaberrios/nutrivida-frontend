@@ -7,14 +7,16 @@ describe('DTO de reservas', () => {
       codigoServicio: 'CN001',
       nutricionistaId: '2',
       fecha: '2026-11-24',
-      hora: '11:00'
+      hora: '11:00',
+      motivo: 'Consulta nutricional inicial'
     }
 
     expect(crearReservaDTO(datos)).toEqual({
       codigo_servicio: 'CN001',
       nutricionista_id: 2,
       fecha_reserva: '2026-11-24',
-      hora_reserva: '11:00'
+      hora_reserva: '11:00',
+      motivo: 'Consulta nutricional inicial'
     })
   })
 
@@ -24,6 +26,7 @@ describe('DTO de reservas', () => {
       nutricionistaId: '2',
       fecha: '2026-11-24',
       hora: '11:00',
+      motivo: 'Consulta nutricional inicial',
       precio: 1,
       usuario_id: 999
     }

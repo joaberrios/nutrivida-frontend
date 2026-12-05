@@ -1,4 +1,4 @@
-﻿import { Routes, Route, Navigate, Outlet } from 'react-router-dom'
+import { Routes, Route, Navigate, Outlet } from 'react-router-dom'
 import { CatalogoProvider } from './context/CatalogoProvider'
 import RutaProtegida from './components/templates/RutaProtegida'
 
@@ -15,8 +15,13 @@ import CitaExitosa from './pages/CitaExitosa'
 import CitaError from './pages/CitaError'
 import AdminServicios from './pages/AdminServicios'
 import AdminUsuarios from './pages/AdminUsuarios'
+import AdminReservas from './pages/AdminReservas'
 import MisCitas from './pages/MisCitas'
+import ReprogramarCita from './pages/ReprogramarCita'
 import AgendaNutricionista from './pages/AgendaNutricionista'
+import FichasClinicasNutricionista from './pages/FichasClinicasNutricionista'
+import MiHistorialNutricional from './pages/MiHistorialNutricional'
+import MedicionesNutricionalesNutricionista from './pages/MedicionesNutricionalesNutricionista'
 
 function App() {
   return (
@@ -80,6 +85,14 @@ function App() {
           path="/mis-citas"
           element={<MisCitas />}
         />
+        <Route
+          path="/mis-citas/reprogramar/:id"
+          element={<ReprogramarCita />}
+        />
+        <Route
+          path="/mi-historial-nutricional"
+          element={<MiHistorialNutricional />}
+        />
       </Route>
 
       {/* Agenda exclusiva del nutricionista */}
@@ -87,6 +100,14 @@ function App() {
         <Route
           path="/nutricionista/agenda"
           element={<AgendaNutricionista />}
+        />
+        <Route
+          path="/nutricionista/fichas"
+          element={<FichasClinicasNutricionista />}
+        />
+        <Route
+          path="/nutricionista/fichas/:id/mediciones"
+          element={<MedicionesNutricionalesNutricionista />}
         />
       </Route>
       {/* Rutas exclusivas para administradores */}
@@ -103,6 +124,7 @@ function App() {
 
       <Route element={<RutaProtegida roles={['administrador']} />}>
         <Route path="/admin-usuarios" element={<AdminUsuarios />} />
+        <Route path="/admin-reservas" element={<AdminReservas />} />
       </Route>
 
       <Route

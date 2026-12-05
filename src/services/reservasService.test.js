@@ -16,7 +16,8 @@ const datosCita = {
   codigoServicio: 'CN001',
   nutricionistaId: 2,
   fecha: '2026-11-24',
-  hora: '11:00'
+  hora: '11:00',
+  motivo: 'Consulta nutricional inicial'
 }
 
 const reservaEjemplo = {
@@ -75,7 +76,8 @@ describe('Servicio de reservas', () => {
           codigo_servicio: 'CN001',
           nutricionista_id: 2,
           fecha_reserva: '2026-11-24',
-          hora_reserva: '11:00'
+          hora_reserva: '11:00',
+          motivo: 'Consulta nutricional inicial'
         }
       }
     )
