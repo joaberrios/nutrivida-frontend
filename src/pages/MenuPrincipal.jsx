@@ -1,4 +1,4 @@
-﻿
+
 import {
   Container,
   Row,
@@ -102,6 +102,17 @@ function MenuPrincipal() {
           </>
         )}
 
+        {esPaciente && (
+          <Col md={6}>
+            <TarjetaMenu
+              icono="📈"
+              titulo="Mi historial nutricional"
+              descripcion="Consulta tus fichas, mediciones y progreso."
+              textoBoton="Ver mi historial"
+              ruta="/mi-historial-nutricional"
+            />
+          </Col>
+        )}
         {esNutricionista && (
           <Col md={6} lg={4}>
             <TarjetaMenu
@@ -110,6 +121,28 @@ function MenuPrincipal() {
               descripcion="Consulta las citas asignadas a tu cuenta."
               textoBoton="Ver agenda"
               ruta="/nutricionista/agenda"
+            />
+          </Col>
+        )}
+        {esPaciente && (
+          <Col md={6}>
+            <TarjetaMenu
+              icono="📈"
+              titulo="Mi historial nutricional"
+              descripcion="Consulta tus fichas, mediciones y progreso."
+              textoBoton="Ver mi historial"
+              ruta="/mi-historial-nutricional"
+            />
+          </Col>
+        )}
+        {esNutricionista && (
+          <Col md={6} lg={4}>
+            <TarjetaMenu
+              icono="📋"
+              titulo="Fichas clínicas"
+              descripcion="Registra antecedentes y objetivos nutricionales."
+              textoBoton="Gestionar fichas"
+              ruta="/nutricionista/fichas"
             />
           </Col>
         )}

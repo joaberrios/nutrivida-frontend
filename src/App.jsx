@@ -19,6 +19,9 @@ import AdminReservas from './pages/AdminReservas'
 import MisCitas from './pages/MisCitas'
 import ReprogramarCita from './pages/ReprogramarCita'
 import AgendaNutricionista from './pages/AgendaNutricionista'
+import FichasClinicasNutricionista from './pages/FichasClinicasNutricionista'
+import MiHistorialNutricional from './pages/MiHistorialNutricional'
+import MedicionesNutricionalesNutricionista from './pages/MedicionesNutricionalesNutricionista'
 
 function App() {
   return (
@@ -86,6 +89,10 @@ function App() {
           path="/mis-citas/reprogramar/:id"
           element={<ReprogramarCita />}
         />
+        <Route
+          path="/mi-historial-nutricional"
+          element={<MiHistorialNutricional />}
+        />
       </Route>
 
       {/* Agenda exclusiva del nutricionista */}
@@ -93,6 +100,14 @@ function App() {
         <Route
           path="/nutricionista/agenda"
           element={<AgendaNutricionista />}
+        />
+        <Route
+          path="/nutricionista/fichas"
+          element={<FichasClinicasNutricionista />}
+        />
+        <Route
+          path="/nutricionista/fichas/:id/mediciones"
+          element={<MedicionesNutricionalesNutricionista />}
         />
       </Route>
       {/* Rutas exclusivas para administradores */}
