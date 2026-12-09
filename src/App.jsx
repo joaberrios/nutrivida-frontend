@@ -22,6 +22,8 @@ import AgendaNutricionista from './pages/AgendaNutricionista'
 import FichasClinicasNutricionista from './pages/FichasClinicasNutricionista'
 import MiHistorialNutricional from './pages/MiHistorialNutricional'
 import MedicionesNutricionalesNutricionista from './pages/MedicionesNutricionalesNutricionista'
+import PlanAlimenticioNutricionista from './pages/PlanAlimenticioNutricionista'
+import ReportesAdministrativos from './pages/ReportesAdministrativos'
 
 function App() {
   return (
@@ -106,6 +108,10 @@ function App() {
           element={<FichasClinicasNutricionista />}
         />
         <Route
+          path="/nutricionista/fichas/:id/plan"
+          element={<PlanAlimenticioNutricionista />}
+        />
+        <Route
           path="/nutricionista/fichas/:id/mediciones"
           element={<MedicionesNutricionalesNutricionista />}
         />
@@ -125,6 +131,10 @@ function App() {
       <Route element={<RutaProtegida roles={['administrador']} />}>
         <Route path="/admin-usuarios" element={<AdminUsuarios />} />
         <Route path="/admin-reservas" element={<AdminReservas />} />
+        <Route
+          path="/admin-reportes"
+          element={<ReportesAdministrativos />}
+        />
       </Route>
 
       <Route
