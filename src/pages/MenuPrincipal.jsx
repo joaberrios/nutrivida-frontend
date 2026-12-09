@@ -10,6 +10,7 @@ import {
 import { useNavigate } from 'react-router-dom'
 import { useAutenticacion } from '../hooks/useAutenticacion'
 import TarjetaMenu from '../components/molecules/TarjetaMenu'
+import ResumenCitasProximas from '../components/organisms/ResumenCitasProximas'
 
 function MenuPrincipal() {
   const { usuario, cerrarSesion } = useAutenticacion()
@@ -55,6 +56,8 @@ function MenuPrincipal() {
         </p>
 
       </div>
+
+      {esPaciente && <ResumenCitasProximas />}
 
       <Row className="g-4 justify-content-center">
 
@@ -124,17 +127,6 @@ function MenuPrincipal() {
             />
           </Col>
         )}
-        {esPaciente && (
-          <Col md={6}>
-            <TarjetaMenu
-              icono="📈"
-              titulo="Mi historial nutricional"
-              descripcion="Consulta tus fichas, mediciones y progreso."
-              textoBoton="Ver mi historial"
-              ruta="/mi-historial-nutricional"
-            />
-          </Col>
-        )}
         {esNutricionista && (
           <Col md={6} lg={4}>
             <TarjetaMenu
@@ -177,6 +169,16 @@ function MenuPrincipal() {
                 descripcion="Consulta las citas de toda la cl?nica."
                 textoBoton="Ver reservas"
                 ruta="/admin-reservas"
+                variante="dark"
+              />
+            </Col>
+            <Col md={6} lg={4}>
+              <TarjetaMenu
+                icono="📊"
+                titulo="Reportes administrativos"
+                descripcion="Consulta estadísticas y resumen de reservas."
+                textoBoton="Ver reportes"
+                ruta="/admin-reportes"
                 variante="dark"
               />
             </Col>
