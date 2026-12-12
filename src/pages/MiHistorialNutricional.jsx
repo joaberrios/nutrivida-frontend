@@ -13,6 +13,7 @@ import {
 
 import PlantillaPublica from '../components/templates/PlantillaPublica'
 import GraficoProgresoPeso from '../components/molecules/GraficoProgresoPeso'
+import PlanAlimenticioPaciente from '../components/organisms/PlanAlimenticioPaciente'
 
 import { useAutenticacion } from '../hooks/useAutenticacion'
 
@@ -246,6 +247,10 @@ function MiHistorialNutricional() {
                   </p>
                 </Card.Body>
               </Card>
+            )}
+
+            {idFicha && (
+              <PlanAlimenticioPaciente idFicha={idFicha} />
             )}
 
             {errorMediciones && (

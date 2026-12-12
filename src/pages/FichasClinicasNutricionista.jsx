@@ -379,6 +379,15 @@ function FichasClinicasNutricionista() {
                               >
                                 Mediciones
                               </Button>
+                              <Button
+                                as={Link}
+                                to={`/nutricionista/fichas/${ficha.id}/plan`}
+                                variant="outline-success"
+                                size="sm"
+                                className="ms-2"
+                              >
+                                Plan alimenticio
+                              </Button>
                             </td>
                           </tr>
                         ))}
