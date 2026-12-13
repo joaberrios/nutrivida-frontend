@@ -11,6 +11,7 @@ import {
 
 import PlantillaPublica from '../components/templates/PlantillaPublica'
 import HistorialReservas from '../components/organisms/HistorialReservas'
+import AvisosCitasProximas from '../components/molecules/AvisosCitasProximas'
 import { useAutenticacion } from '../hooks/useAutenticacion'
 import { useReservas } from '../hooks/useReservas'
 import { cancelarReservaPaciente } from '../services/reservasService'
@@ -118,6 +119,10 @@ function MisCitas() {
           <Alert variant="danger" role="alert">
             {mensajeError}
           </Alert>
+        )}
+
+        {!cargando && !error && (
+          <AvisosCitasProximas reservas={reservas} />
         )}
 
         <Card className="shadow-sm">

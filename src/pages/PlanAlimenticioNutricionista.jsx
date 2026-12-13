@@ -115,7 +115,7 @@ function PlanAlimenticioNutricionista() {
     cargar()
 
     return () => controlador.abort()
-  }, [id, token])
+  }, [id, token, cerrarSesion, navegar])
 
   // Actualizar los campos del formulario.
   function cambiarCampo(campo, valor) {
