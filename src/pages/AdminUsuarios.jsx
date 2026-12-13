@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { Container, Button, Alert, Card } from 'react-bootstrap'
 
 import FormularioUsuario from '../components/organisms/FormularioUsuario'
@@ -22,7 +22,8 @@ function AdminUsuarios() {
     cancelar,
     guardarUsuario,
     consultar,
-    desactivar
+    desactivar,
+    cambiarEstadoCuenta
   } = useAdministracionUsuarios()
 
   return (
@@ -33,11 +34,11 @@ function AdminUsuarios() {
         variant="outline-success"
         className="mb-3"
       >
-        Volver al menú
+        Volver al menÃº
       </Button>
 
       <h1 className="text-success mb-4">
-        Administración de usuarios
+        AdministraciÃ³n de usuarios
       </h1>
 
       {error && (
@@ -89,6 +90,7 @@ function AdminUsuarios() {
         consultar={consultar}
         seleccionarEditar={seleccionarEditar}
         desactivar={desactivar}
+        cambiarEstadoCuenta={cambiarEstadoCuenta}
       />
 
       <Button
@@ -104,3 +106,5 @@ function AdminUsuarios() {
 }
 
 export default AdminUsuarios
+
+

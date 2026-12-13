@@ -32,3 +32,11 @@ export function desactivarUsuario(id, token) {
     token
   })
 }
+
+export function cambiarEstadoUsuario(id, activo, token) {
+  return solicitarApi(`${RUTA_USUARIOS}/${id}/estado`, {
+    metodo: 'PUT',
+    datos: { activo },
+    token
+  })
+}

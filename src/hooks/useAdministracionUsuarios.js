@@ -1,4 +1,4 @@
-
+﻿
 import { useCallback, useEffect, useState } from 'react'
 import { useAutenticacion } from './useAutenticacion'
 
@@ -7,7 +7,8 @@ import {
   consultarUsuario,
   crearUsuario,
   actualizarUsuario,
-  desactivarUsuario
+  desactivarUsuario,
+  cambiarEstadoUsuario
 } from '../services/usuariosService'
 
 const formularioInicial = {
@@ -44,7 +45,7 @@ export function useAdministracionUsuarios() {
 
       if (!Array.isArray(lista)) {
         throw new Error(
-          'El servidor no devolvió una lista de usuarios.'
+          'El servidor no devolviÃ³ una lista de usuarios.'
         )
       }
 
@@ -120,7 +121,7 @@ export function useAdministracionUsuarios() {
     if (
       !['paciente', 'administrador', 'nutricionista'].includes(datos.rol)
     ) {
-      setError('Selecciona un rol válido.')
+      setError('Selecciona un rol vÃ¡lido.')
       return
     }
 
@@ -130,7 +131,7 @@ export function useAdministracionUsuarios() {
         formulario.contrasena.length > 128
       ) {
         setError(
-          'La contraseña debe tener entre 15 y 128 caracteres.'
+          'La contraseÃ±a debe tener entre 15 y 128 caracteres.'
         )
         return
       }
@@ -191,7 +192,7 @@ export function useAdministracionUsuarios() {
     }
 
     const confirmado = window.confirm(
-      '¿Seguro que deseas desactivar este usuario?'
+      'Â¿Seguro que deseas desactivar este usuario?'
     )
 
     if (!confirmado) return
@@ -216,6 +217,41 @@ export function useAdministracionUsuarios() {
     }
   }
 
+
+  async function cambiarEstadoCuenta(id, activo) {
+    if (!activo && String(usuarioActual?.id) === String(id)) {
+      setError('No puedes desactivar tu propia cuenta.')
+      return
+    }
+
+    const accion = activo ? 'activar' : 'desactivar'
+    const confirmado = window.confirm(
+      `¿Seguro que deseas ${accion} esta cuenta?`
+    )
+
+    if (!confirmado) return
+
+    setProcesando(true)
+    setError('')
+    setMensaje('')
+
+    try {
+      await cambiarEstadoUsuario(id, activo, token)
+
+      setDetalle(null)
+      setMensaje(
+        activo
+          ? 'Cuenta activada correctamente.'
+          : 'Cuenta desactivada correctamente.'
+      )
+
+      await cargarUsuarios()
+    } catch (errorSolicitud) {
+      setError(errorSolicitud.message)
+    } finally {
+      setProcesando(false)
+    }
+  }
   return {
     usuarios,
     formulario,
@@ -231,6 +267,9 @@ export function useAdministracionUsuarios() {
     cancelar,
     guardarUsuario,
     consultar,
-    desactivar
+    desactivar,
+    cambiarEstadoCuenta
   }
 }
+
+

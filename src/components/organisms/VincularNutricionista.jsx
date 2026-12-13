@@ -1,9 +1,10 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Card, Form, Button, Alert, Spinner } from 'react-bootstrap'
 
 import { useAutenticacion } from '../../hooks/useAutenticacion'
 import { useNutricionistas } from '../../hooks/useNutricionistas'
 import { vincularCuentaNutricionista } from '../../services/vinculosNutricionistaService'
+import { actualizarEstadoNutricionista } from '../../services/nutricionistasService'
 
 function VincularNutricionista({ usuarios }) {
   const { token } = useAutenticacion()
@@ -11,7 +12,8 @@ function VincularNutricionista({ usuarios }) {
   const {
     nutricionistas,
     cargando,
-    error: errorListado
+    error: errorListado,
+    recargarNutricionistas
   } = useNutricionistas()
 
   const [idNutricionista, setIdNutricionista] = useState('')
@@ -50,6 +52,40 @@ function VincularNutricionista({ usuarios }) {
       setMensaje('Cuenta vinculada correctamente.')
       setIdNutricionista('')
       setIdUsuario('')
+      recargarNutricionistas()
+    } catch (errorSolicitud) {
+      setError(errorSolicitud.message)
+    } finally {
+      setProcesando(false)
+    }
+  }
+
+  async function cambiarEstado(nutricionista) {
+    if (procesando) return
+
+    const nuevoEstado = !nutricionista.activo
+
+    const confirmacion = window.confirm(
+      nuevoEstado
+        ? `¿Deseas activar el perfil de ${nutricionista.nombre}?`
+        : `¿Deseas desactivar el perfil de ${nutricionista.nombre}? El profesional perderá el acceso a su agenda mientras esté desactivado.`
+    )
+
+    if (!confirmacion) return
+
+    setError('')
+    setMensaje('')
+    setProcesando(true)
+
+    try {
+      const resultado = await actualizarEstadoNutricionista(
+        nutricionista.id,
+        nuevoEstado,
+        token
+      )
+
+      setMensaje(resultado.mensaje)
+      recargarNutricionistas()
     } catch (errorSolicitud) {
       setError(errorSolicitud.message)
     } finally {
@@ -86,11 +122,14 @@ function VincularNutricionista({ usuarios }) {
               required
             >
               <option value="">Selecciona un nutricionista</option>
-              {nutricionistas.map(nutricionista => (
-                <option key={nutricionista.id} value={nutricionista.id}>
-                  {nutricionista.nombre}
-                </option>
-              ))}
+
+              {nutricionistas
+                .filter(nutricionista => nutricionista.activo)
+                .map(nutricionista => (
+                  <option key={nutricionista.id} value={nutricionista.id}>
+                    {nutricionista.nombre}
+                  </option>
+                ))}
             </Form.Select>
           </Form.Group>
 
@@ -103,6 +142,7 @@ function VincularNutricionista({ usuarios }) {
               required
             >
               <option value="">Selecciona una cuenta</option>
+
               {cuentasDisponibles.map(usuario => (
                 <option key={usuario.id} value={usuario.id}>
                   {usuario.nombre} {usuario.apellido} — {usuario.correo}
@@ -113,7 +153,7 @@ function VincularNutricionista({ usuarios }) {
 
           {cuentasDisponibles.length === 0 && (
             <Alert variant="info">
-              Todavía no hay cuentas con rol nutricionista.
+              Todavía no hay cuentas activas con rol nutricionista.
             </Alert>
           )}
 
@@ -124,19 +164,62 @@ function VincularNutricionista({ usuarios }) {
               procesando ||
               cargando ||
               cuentasDisponibles.length === 0 ||
-              nutricionistas.length === 0
+              !nutricionistas.some(n => n.activo)
             }
           >
-            {procesando ? (
-              <>
-                <Spinner size="sm" animation="border" className="me-2" />
-                Guardando...
-              </>
-            ) : (
-              'Vincular cuenta'
-            )}
+            {procesando ? 'Guardando...' : 'Vincular cuenta'}
           </Button>
         </Form>
+
+        <hr className="my-4" />
+
+        <h5 className="mb-3">Estado de los profesionales</h5>
+
+        {cargando ? (
+          <Spinner animation="border" size="sm" />
+        ) : (
+          nutricionistas.map(nutricionista => (
+            <div
+              key={nutricionista.id}
+              className="d-flex justify-content-between align-items-center border rounded p-3 mb-2"
+            >
+              <div>
+                <strong>{nutricionista.nombre}</strong>
+
+                <div className="small text-muted">
+                  {nutricionista.usuario_id
+                    ? 'Cuenta vinculada'
+                    : 'Sin cuenta vinculada'}
+                </div>
+
+                <span
+                  className={`badge mt-1 ${
+                    nutricionista.activo
+                      ? 'bg-success'
+                      : 'bg-secondary'
+                  }`}
+                >
+                  {nutricionista.activo ? 'Activo' : 'Inactivo'}
+                </span>
+
+                {!nutricionista.activo && (
+                  <div className="small text-danger mt-1">
+                    Perfil desactivado. No puede acceder a su agenda.
+                  </div>
+                )}
+              </div>
+
+              <Button
+                size="sm"
+                variant={nutricionista.activo ? 'outline-danger' : 'outline-success'}
+                disabled={procesando}
+                onClick={() => cambiarEstado(nutricionista)}
+              >
+                {nutricionista.activo ? 'Desactivar' : 'Activar'}
+              </Button>
+            </div>
+          ))
+        )}
       </Card.Body>
     </Card>
   )

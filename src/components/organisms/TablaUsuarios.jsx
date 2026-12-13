@@ -1,4 +1,4 @@
-﻿import { Button, Card, Spinner, Table } from 'react-bootstrap'
+﻿import { Button, Card, Spinner, Table, Badge } from 'react-bootstrap'
 
 function TablaUsuarios({
   usuarios,
@@ -6,7 +6,8 @@ function TablaUsuarios({
   procesando,
   consultar,
   seleccionarEditar,
-  desactivar
+  desactivar,
+  cambiarEstadoCuenta
 }) {
   return (
     <Card className="shadow-sm">
@@ -28,6 +29,7 @@ function TablaUsuarios({
                 <th>Apellido</th>
                 <th>Correo</th>
                 <th>Rol</th>
+                <th>Estado</th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -40,6 +42,11 @@ function TablaUsuarios({
                   <td>{usuario.apellido}</td>
                   <td>{usuario.correo}</td>
                   <td>{usuario.rol}</td>
+                  <td>
+                    <Badge bg={usuario.activo ? 'success' : 'secondary'}>
+                      {usuario.activo ? 'Activo' : 'Inactivo'}
+                    </Badge>
+                  </td>
                   <td>
                     <div className="d-flex gap-2 flex-wrap">
                       <Button
@@ -62,11 +69,14 @@ function TablaUsuarios({
 
                       <Button
                         size="sm"
-                        variant="outline-danger"
+                        variant={usuario.activo ? 'outline-danger' : 'outline-success'}
                         disabled={procesando}
-                        onClick={() => desactivar(usuario.id)}
+                        onClick={() => cambiarEstadoCuenta(
+                          usuario.id,
+                          !usuario.activo
+                        )}
                       >
-                        Desactivar
+                        {usuario.activo ? 'Desactivar' : 'Activar'}
                       </Button>
                     </div>
                   </td>
