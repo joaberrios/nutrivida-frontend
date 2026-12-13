@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Alert, Card, Spinner } from 'react-bootstrap'
 
@@ -21,12 +21,11 @@ function PlanAlimenticioPaciente({ idFicha }) {
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
 
+  const planVisible = token && idFicha ? plan : null
+  const cargandoVisible = token && idFicha ? cargando : false
+
   useEffect(() => {
-    if (!token || !idFicha) {
-      setPlan(null)
-      setCargando(false)
-      return
-    }
+    if (!token || !idFicha) return
 
     const controlador = new AbortController()
 
@@ -77,7 +76,7 @@ function PlanAlimenticioPaciente({ idFicha }) {
           Mi plan alimenticio
         </h2>
 
-        {cargando ? (
+        {cargandoVisible ? (
           <div className="text-center py-3" role="status">
             <Spinner
               animation="border"
@@ -91,9 +90,9 @@ function PlanAlimenticioPaciente({ idFicha }) {
           <Alert variant="danger" role="alert">
             {error}
           </Alert>
-        ) : !plan ? (
+        ) : !planVisible ? (
           <Alert variant="info" className="mb-0">
-            Tu nutricionista todavía no ha registrado
+            Tu nutricionista todavÃ­a no ha registrado
             un plan alimenticio para esta ficha.
           </Alert>
         ) : (
@@ -123,7 +122,7 @@ function PlanAlimenticioPaciente({ idFicha }) {
                   className="text-break"
                   style={{ whiteSpace: 'pre-wrap' }}
                 >
-                  {plan[comida.nombre] ||
+                  {planVisible[comida.nombre] ||
                     'Sin indicaciones registradas.'}
                 </p>
               </div>
@@ -137,7 +136,7 @@ function PlanAlimenticioPaciente({ idFicha }) {
               className="text-break mb-0"
               style={{ whiteSpace: 'pre-wrap' }}
             >
-              {plan.recomendaciones ||
+              {planVisible.recomendaciones ||
                 'Sin recomendaciones adicionales.'}
             </p>
           </>

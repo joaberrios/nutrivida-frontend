@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   Container,
@@ -44,7 +44,7 @@ function FichasClinicasNutricionista() {
   const [mensaje, setMensaje] = useState('')
 
   // Obtener la informacion utilizando servicios Axios.
-  async function cargarListas(senal) {
+  const cargarListas = useCallback(async (senal) => {
     const [respuestaPacientes, respuestaFichas] =
       await Promise.all([
         listarPacientesAsignados(token, senal),
@@ -64,7 +64,7 @@ function FichasClinicasNutricionista() {
         ? respuestaFichas.fichas
         : []
     )
-  }
+  }, [token])
 
   useEffect(() => {
     const controlador = new AbortController()
@@ -100,7 +100,7 @@ function FichasClinicasNutricionista() {
     }
 
     return () => controlador.abort()
-  }, [token])
+  }, [token, cargarListas, cerrarSesion, navegar])
 
   // Preparar un formulario vacio.
   function limpiarFormulario() {

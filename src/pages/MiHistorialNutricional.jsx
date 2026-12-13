@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import {
@@ -32,6 +32,7 @@ function MiHistorialNutricional() {
   const [fichas, setFichas] = useState([])
   const [idFicha, setIdFicha] = useState('')
   const [mediciones, setMediciones] = useState([])
+  const medicionesVisibles = token && idFicha ? mediciones : []
 
   const [cargandoFichas, setCargandoFichas] = useState(true)
   const [cargandoMediciones, setCargandoMediciones] = useState(false)
@@ -77,7 +78,7 @@ function MiHistorialNutricional() {
 
         setErrorFichas(
           errorSolicitud?.message ||
-          'No fue posible consultar tu historial clínico.'
+          'No fue posible consultar tu historial clÃ­nico.'
         )
       } finally {
         if (!controlador.signal.aborted) {
@@ -93,10 +94,7 @@ function MiHistorialNutricional() {
 
   // Obtener las mediciones de la ficha seleccionada.
   useEffect(() => {
-    if (!token || !idFicha) {
-      setMediciones([])
-      return
-    }
+    if (!token || !idFicha) return
 
     const controlador = new AbortController()
 
@@ -157,8 +155,8 @@ function MiHistorialNutricional() {
         </h1>
 
         <p className="text-muted">
-          Consulta tus fichas clínicas, mediciones
-          y evolución nutricional.
+          Consulta tus fichas clÃ­nicas, mediciones
+          y evoluciÃ³n nutricional.
         </p>
 
         <Button
@@ -167,7 +165,7 @@ function MiHistorialNutricional() {
           variant="outline-secondary"
           className="mb-4"
         >
-          Volver al menú
+          Volver al menÃº
         </Button>
 
         {errorFichas && (
@@ -185,9 +183,9 @@ function MiHistorialNutricional() {
           </div>
         ) : fichas.length === 0 ? (
           <Alert variant="info">
-            Aún no tienes fichas clínicas registradas.
+            AÃºn no tienes fichas clÃ­nicas registradas.
             Cuando tu nutricionista registre una ficha,
-            podrás consultarla aquí.
+            podrÃ¡s consultarla aquÃ­.
           </Alert>
         ) : (
           <>
@@ -195,7 +193,7 @@ function MiHistorialNutricional() {
               <Card.Body>
                 <Form.Group controlId="seleccionarFicha">
                   <Form.Label>
-                    Selecciona una ficha clínica
+                    Selecciona una ficha clÃ­nica
                   </Form.Label>
 
                   <Form.Select
@@ -209,7 +207,7 @@ function MiHistorialNutricional() {
                         key={ficha.id}
                         value={ficha.id}
                       >
-                        Ficha #{ficha.id} — {ficha.nutricionista}
+                        Ficha #{ficha.id} â€” {ficha.nutricionista}
                       </option>
                     ))}
                   </Form.Select>
@@ -221,7 +219,7 @@ function MiHistorialNutricional() {
               <Card className="shadow-sm mb-4">
                 <Card.Body>
                   <h2 className="h5 text-success mb-3">
-                    Mi ficha clínica
+                    Mi ficha clÃ­nica
                   </h2>
 
                   <p>
@@ -268,7 +266,7 @@ function MiHistorialNutricional() {
               <>
                 <div className="mb-4">
                   <GraficoProgresoPeso
-                    mediciones={mediciones}
+                    mediciones={medicionesVisibles}
                   />
                 </div>
 
@@ -278,9 +276,9 @@ function MiHistorialNutricional() {
                       Historial de mediciones
                     </h2>
 
-                    {mediciones.length === 0 ? (
+                    {medicionesVisibles.length === 0 ? (
                       <Alert variant="info" className="mb-0">
-                        Todavía no tienes mediciones
+                        TodavÃ­a no tienes mediciones
                         registradas en esta ficha.
                       </Alert>
                     ) : (
@@ -296,14 +294,14 @@ function MiHistorialNutricional() {
                         </thead>
 
                         <tbody>
-                          {mediciones.map(medicion => (
+                          {medicionesVisibles.map(medicion => (
                             <tr key={medicion.id}>
                               <td>{medicion.fecha_medicion}</td>
                               <td>{medicion.peso_kg}</td>
                               <td>{medicion.talla_cm}</td>
                               <td>{medicion.cintura_cm}</td>
                               <td>
-                                {medicion.observaciones || '—'}
+                                {medicion.observaciones || 'â€”'}
                               </td>
                             </tr>
                           ))}
@@ -322,3 +320,4 @@ function MiHistorialNutricional() {
 }
 
 export default MiHistorialNutricional
+

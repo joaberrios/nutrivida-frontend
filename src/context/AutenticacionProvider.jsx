@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+﻿import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AutenticacionContext } from './AutenticacionContext'
 import { iniciarSesion as iniciarSesionApi } from '../services/autenticacionService'
 
@@ -6,7 +6,7 @@ export function AutenticacionProvider({ children }) {
   const [sesion, setSesion] = useState(null)
   const [sesionVencida, setSesionVencida] = useState(false)
 
-  async function iniciarSesion(correo, contrasena) {
+  const iniciarSesion = useCallback(async (correo, contrasena) => {
     const respuesta = await iniciarSesionApi({
       correo,
       contrasena
@@ -30,12 +30,12 @@ export function AutenticacionProvider({ children }) {
     setSesionVencida(false)
 
     return respuesta.usuario
-  }
+  }, [])
 
-  function cerrarSesion() {
+  const cerrarSesion = useCallback(() => {
     setSesion(null)
     setSesionVencida(false)
-  }
+  }, [])
 
   useEffect(() => {
     if (!sesion) return
@@ -51,17 +51,17 @@ export function AutenticacionProvider({ children }) {
     return () => clearTimeout(temporizador)
   }, [sesion])
 
+  const valorContexto = useMemo(() => ({
+    usuario: sesion?.usuario ?? null,
+    token: sesion?.token ?? null,
+    autenticado: Boolean(sesion),
+    sesionVencida,
+    iniciarSesion,
+    cerrarSesion
+  }), [sesion, sesionVencida, iniciarSesion, cerrarSesion])
+
   return (
-    <AutenticacionContext.Provider
-      value={{
-        usuario: sesion?.usuario ?? null,
-        token: sesion?.token ?? null,
-        autenticado: Boolean(sesion),
-        sesionVencida,
-        iniciarSesion,
-        cerrarSesion
-      }}
-    >
+    <AutenticacionContext.Provider value={valorContexto}>
       {children}
     </AutenticacionContext.Provider>
   )
